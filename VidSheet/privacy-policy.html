@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidSheet - Privacy Policy</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      color: #1a1a1a;
+      background: #f8f9fa;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container { max-width: 700px; margin: 0 auto; }
+    h1 { font-size: 28px; color: #1a73e8; margin-bottom: 8px; }
+    .last-updated { font-size: 13px; color: #5f6368; margin-bottom: 32px; }
+    h2 { font-size: 18px; color: #3c4043; margin-top: 28px; margin-bottom: 10px; }
+    p { margin-bottom: 12px; color: #3c4043; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #3c4043; }
+    strong { color: #1a1a1a; }
+    a { color: #1a73e8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #dadce0; font-size: 13px; color: #5f6368; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VidSheet Privacy Policy</h1>
+    <p class="last-updated">Last updated: April 9, 2026</p>
+
+    <p>VidSheet ("the Extension") is committed to protecting your privacy. This Privacy Policy explains what data the Extension accesses, how it is used, and your rights regarding that data.</p>
+
+    <h2>1. Data We Collect</h2>
+    <p><strong>We do not collect any personal data.</strong> The Extension does not have a backend server, does not use analytics, and does not track users in any way.</p>
+
+    <h2>2. Data Stored Locally</h2>
+    <p>The following data is stored locally on your device using Chrome's built-in storage API (<code>chrome.storage.local</code>):</p>
+    <ul>
+      <li><strong>LLM configuration:</strong> Your selected provider, API key, and model preference.</li>
+      <li><strong>Cached results:</strong> Previously generated study materials are cached per video to avoid redundant API calls.</li>
+    </ul>
+    <p>This data never leaves your browser except as described below. You can clear it at any time by removing the extension or clearing extension data in Chrome settings.</p>
+
+    <h2>3. Data Sent to Third Parties</h2>
+    <p>When you generate study materials, the Extension sends the following to your chosen LLM provider (OpenAI, Anthropic, Google Gemini, Perplexity, or Ollama):</p>
+    <ul>
+      <li>The video's publicly available caption/transcript text</li>
+      <li>The video title</li>
+      <li>Your API key (for authentication with the provider)</li>
+    </ul>
+    <p><strong>No data is sent to any server operated by VidSheet.</strong> All API requests go directly from your browser to the LLM provider you configured. Each provider has its own privacy policy governing how they handle your data:</p>
+    <ul>
+      <li><a href="https://openai.com/policies/privacy-policy" target="_blank">OpenAI Privacy Policy</a></li>
+      <li><a href="https://www.anthropic.com/legal/privacy" target="_blank">Anthropic Privacy Policy</a></li>
+      <li><a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+      <li><a href="https://www.perplexity.ai/privacy" target="_blank">Perplexity Privacy Policy</a></li>
+      <li>Ollama runs locally on your machine; no external data transmission occurs.</li>
+    </ul>
+
+    <h2>4. Video Content Access</h2>
+    <p>The Extension accesses publicly available caption data from video pages you visit. It does not:</p>
+    <ul>
+      <li>Download or store video or audio content</li>
+      <li>Access private or restricted content</li>
+      <li>Transmit video content to any server</li>
+      <li>Modify video pages in any way</li>
+    </ul>
+    <p>Transcripts are processed in your browser and are only sent to your chosen LLM provider when you explicitly click a generation button.</p>
+
+    <h2>5. Permissions</h2>
+    <p>The Extension requests the following Chrome permissions:</p>
+    <ul>
+      <li><strong>activeTab:</strong> To access the current tab's URL and detect video pages.</li>
+      <li><strong>scripting:</strong> To inject a content script that reads publicly available caption data from the page.</li>
+      <li><strong>storage:</strong> To save your settings and cached results locally.</li>
+      <li><strong>sidePanel:</strong> To display the study materials interface in Chrome's side panel.</li>
+      <li><strong>Host permissions (youtube.com, LLM API domains):</strong> To read caption data and make API requests to your configured LLM provider.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>The Extension is not directed at children under 13. We do not knowingly collect any information from children.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the "Last updated" date above.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have questions about this Privacy Policy, please open an issue on our GitHub repository or contact us at the email provided on the Chrome Web Store listing.</p>
+
+    <div class="footer">
+      <p>VidSheet is not affiliated with, endorsed by, or sponsored by YouTube, Google, or any video platform.</p>
+    </div>
+  </div>
+</body>
+</html>

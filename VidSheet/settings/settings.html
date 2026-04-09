@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VidSheet - Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div id="app">
+    <h1>VidSheet Settings</h1>
+    <p class="subtitle">Configure your LLM provider to generate study materials</p>
+
+    <form id="settings-form">
+      <div class="form-group">
+        <label for="provider">LLM Provider</label>
+        <select id="provider">
+          <option value="">-- Select Provider --</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="ollama">Ollama (Local)</option>
+        </select>
+      </div>
+
+      <div id="api-key-group" class="form-group hidden">
+        <label for="api-key">API Key</label>
+        <div class="input-with-toggle">
+          <input type="password" id="api-key" placeholder="Enter your API key" autocomplete="off">
+          <button type="button" id="toggle-key" class="toggle-btn" title="Show/hide key">
+            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="help-text" id="api-key-help"></p>
+      </div>
+
+      <div id="base-url-group" class="form-group hidden">
+        <label for="base-url">Ollama URL</label>
+        <input type="text" id="base-url" placeholder="http://localhost:11434">
+        <p class="help-text">The URL where your Ollama instance is running</p>
+      </div>
+
+      <div id="model-group" class="form-group hidden">
+        <label for="model">Model</label>
+        <input type="text" id="model" placeholder="Model name">
+        <p class="help-text" id="model-help"></p>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="test-btn" class="secondary-btn" disabled>Test Connection</button>
+        <button type="submit" id="save-btn" class="primary-btn" disabled>Save Settings</button>
+      </div>
+
+      <div id="test-result" class="hidden"></div>
+    </form>
+
+    <div class="info-section">
+      <h3>How to get an API key</h3>
+      <div id="provider-info">
+        <p class="muted">Select a provider above to see instructions.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer-section">
+      <h3>Privacy &amp; Data Disclaimer</h3>
+      <ul>
+        <li><strong>No data collection.</strong> This extension does not collect, store, or transmit any personal data to us. We do not run any servers.</li>
+        <li><strong>API key storage.</strong> Your API key is stored locally in your browser only. It is never shared with anyone other than the LLM provider you selected.</li>
+        <li><strong>Transcript processing.</strong> Video captions are extracted from publicly available caption data and sent directly from your browser to your chosen LLM provider for processing. No third party is involved.</li>
+        <li><strong>LLM provider terms.</strong> By using this extension, you agree to the terms of service and privacy policy of the LLM provider you configure (OpenAI, Anthropic, Google, Perplexity, or Ollama). Please review their policies regarding how they handle API requests.</li>
+        <li><strong>Content ownership.</strong> All video content, captions, and transcripts belong to their respective creators. Generated study materials are for personal and educational use only.</li>
+        <li><strong>Not affiliated.</strong> VidSheet is not affiliated with, endorsed by, or sponsored by YouTube, Google, or any video platform.</li>
+        <li><strong>No warranty.</strong> This extension is provided as-is. Generated content may contain errors and should not be relied upon as the sole source of learning.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
